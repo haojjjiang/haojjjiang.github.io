@@ -53,6 +53,7 @@ nav .nav-cv { color: var(--accent); border: 1px solid #6a6652; padding: 3px 11px
 .news-list p { font-size: 1rem; }
 .news-list strong { font-weight: 600; }
 .publications-section { border-top: 1px solid var(--line); padding-top: 28px; }
+.patents-section { padding-top: 28px; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 7px; }
 .section-heading > a { font-size: .875rem; }
 .publication { display: grid; grid-template-columns: 56px 1fr; gap: 22px; padding: 23px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 86px; }

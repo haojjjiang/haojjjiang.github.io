@@ -1,27 +1,3 @@
-const root = document.documentElement;
-const themeButton = document.querySelector('.theme-toggle');
-let preference;
-try { preference = localStorage.getItem('hao-theme'); } catch {}
-const initialTheme = preference || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141c26' : '#ffffff';
-}
-setTheme(initialTheme);
-themeButton.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(theme);
-  try { localStorage.setItem('hao-theme', theme); } catch {}
-});
-const menu = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#navigation');
-function closeMenu() { navigation.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
-menu.addEventListener('click', () => { const open = navigation.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
-navigation.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
-document.querySelector('a[href="#ongoing-work"]').addEventListener('click', () => { document.querySelector('#ongoing-work').open = true; });
-
 const citations = {
   bsann: `@article{jiang2026bsann,\n  author = {Jiang, Hao and Choueiri, Edgar},\n  title = {Stereo Audio Rendering for Personal Sound Zones Using a Binaural Spatially Adaptive Neural Network ({BSANN})},\n  journal = {IEEE Transactions on Audio, Speech and Language Processing},\n  year = {2026},\n  volume = {34},\n  pages = {4403--4418},\n  doi = {10.1109/TASLPRO.2026.3739172}\n}`,
   aes: `@inproceedings{jiang2026physically,\n  author = {Jiang, Hao and Choueiri, Edgar},\n  title = {Physically Informed Acoustic Modeling for Neural Personal Sound Zone Rendering},\n  booktitle = {161st Convention of the Audio Engineering Society},\n  year = {2026},\n  address = {Nashville, TN, USA},\n  note = {Express Paper}\n}`,
@@ -48,9 +24,10 @@ document.querySelector('#copy-citation').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(citationContent.textContent); status.textContent = 'Citation copied.'; }
   catch { status.textContent = 'Copy is unavailable here. Select the citation text or download the .bib file.'; }
 });
+const navigation = document.querySelector('#navigation');
 if('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => { if(entry.isIntersecting) { navigation.querySelectorAll('a').forEach(a => { const active = a.hash === `#${entry.target.id}`; a.classList.toggle('active', active); if(active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }});
   }, {rootMargin: '-15% 0px -60% 0px', threshold: 0});
-  document.querySelectorAll('#about,#research,#publications,#experience,#contact').forEach(section => observer.observe(section));
+  document.querySelectorAll('#about,#news,#publications').forEach(section => observer.observe(section));
 }
